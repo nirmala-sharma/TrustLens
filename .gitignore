@@ -1,0 +1,54 @@
+# =============================================================
+# TrustLens AI — root .gitignore
+# =============================================================
+
+# ----- Secrets (NEVER commit these) -----
+.env
+*.env
+# allow the example template
+!.env.example
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ----- Node / Frontend -----
+node_modules/
+frontend/dist/
+frontend/build/
+.DS_Store
+*.log
+npm-debug.log*
+
+# ----- Uploads / User data -----
+*.db
+*.sqlite
+uploads/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+# allow tiny test fixtures and the sample screenshots
+!tests/fixtures/**
+!sample-screenshots/*.png
+
+# ----- IDE -----
+.vscode/settings.json
+.idea/
+*.swp
+*.swo

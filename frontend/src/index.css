@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   CSS CUSTOM PROPERTIES — theme tokens
+   Applied to [data-theme="dark"] and [data-theme="light"]
+   Every component reads these, so changing the attribute
+   on <html> flips the whole UI instantly.
+   ========================================================= */
+
+[data-theme="dark"] {
+  --bg:          #050d1a;
+  --bg-card:     #0a1628;
+  --bg-input:    #0f2240;
+  --bg-hover:    #162d55;
+  --border:      #1e3a6e;
+  --border-soft: #162d55;
+  --text:        #e2e8f0;
+  --text-muted:  #94a3b8;
+  --text-faint:  #475569;
+  --accent:      #22d3ee;
+  --accent-dim:  rgba(34,211,238,0.12);
+}
+
+[data-theme="light"] {
+  --bg:          #f1f5f9;
+  --bg-card:     #ffffff;
+  --bg-input:    #f8fafc;
+  --bg-hover:    #f1f5f9;
+  --border:      #e2e8f0;
+  --border-soft: #cbd5e1;
+  --text:        #0f172a;
+  --text-muted:  #475569;
+  --text-faint:  #94a3b8;
+  --accent:      #0891b2;
+  --accent-dim:  rgba(8,145,178,0.08);
+}
+
+/* =========================================================
+   BASE STYLES
+   ========================================================= */
+@layer base {
+  html {
+    @apply antialiased;
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+}
+
+/* =========================================================
+   COMPONENT CLASSES — all use CSS vars so they work in
+   both themes automatically
+   ========================================================= */
+@layer components {
+
+  /* ---- Card ---- */
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    @apply rounded-2xl p-6 shadow-sm;
+  }
+
+  /* ---- Buttons ---- */
+  .btn-primary {
+    background-color: var(--accent);
+    color: #fff;
+    @apply px-6 py-3 font-semibold rounded-xl transition-all duration-200
+           shadow-lg disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  [data-theme="dark"] .btn-primary  { color: #050d1a; }
+  [data-theme="light"] .btn-primary { color: #ffffff; }
+
+  .btn-primary:not(:disabled):hover {
+    filter: brightness(1.1);
+  }
+
+  .btn-secondary {
+    background-color: var(--bg-hover);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    @apply px-4 py-2 font-medium rounded-lg transition-all duration-200;
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  /* ---- Inputs ---- */
+  .input-base {
+    width: 100%;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    @apply rounded-xl px-4 py-3 outline-none transition-all duration-200;
+  }
+  .input-base::placeholder { color: var(--text-faint); }
+  .input-base:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-dim);
+  }
+
+  /* ---- Demo example buttons ---- */
+  .demo-btn {
+    background-color: var(--bg-hover);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    @apply px-3 py-1.5 text-xs rounded-lg transition-all duration-150 flex items-center gap-1;
+  }
+  .demo-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  /* ---- Section label ---- */
+  .section-label {
+    color: var(--text-faint);
+    @apply text-xs uppercase tracking-wider font-semibold;
+  }
+}
+
+/* =========================================================
+   LIGHT-MODE READABILITY
+   The results panel was designed for dark mode and uses
+   pale text / dark navy fills. In light mode those become
+   pale-grey-on-white. Remap them to readable equivalents.
+   ========================================================= */
+[data-theme="light"] .text-slate-200,
+[data-theme="light"] .text-slate-300 { color: var(--text); }
+[data-theme="light"] .text-slate-400,
+[data-theme="light"] .text-slate-500,
+[data-theme="light"] .text-slate-600 { color: var(--text-muted); }
+
+[data-theme="light"] .bg-navy-800,
+[data-theme="light"] .bg-navy-800\/30,
+[data-theme="light"] .bg-navy-800\/60,
+[data-theme="light"] .bg-navy-900\/60,
+[data-theme="light"] .bg-slate-800\/40 { background-color: var(--bg-input); }
+[data-theme="light"] .hover\:bg-navy-800\/60:hover { background-color: var(--bg-hover); }
+[data-theme="light"] .border-navy-600,
+[data-theme="light"] .border-navy-700,
+[data-theme="light"] .border-slate-600\/50 { border-color: var(--border); }
+
+[data-theme="light"] .text-red-300,
+[data-theme="light"] .text-red-400   { color: #b91c1c; }
+[data-theme="light"] .text-amber-300,
+[data-theme="light"] .text-amber-400 { color: #b45309; }
+[data-theme="light"] .text-green-400 { color: #15803d; }
+[data-theme="light"] .text-blue-300  { color: #1d4ed8; }
+[data-theme="light"] .text-cyan-400,
+[data-theme="light"] .text-cyan-500  { color: var(--accent); }
+
+[data-theme="light"] .bg-red-900\/20,
+[data-theme="light"] .bg-red-900\/50   { background-color: #fef2f2; }
+[data-theme="light"] .bg-amber-900\/20,
+[data-theme="light"] .bg-amber-900\/50 { background-color: #fffbeb; }
+[data-theme="light"] .bg-green-900\/20 { background-color: #f0fdf4; }
+[data-theme="light"] .bg-blue-900\/50  { background-color: #eff6ff; }
