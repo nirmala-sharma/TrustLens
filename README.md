@@ -172,4 +172,4 @@ TrustLens AI is a decision-support tool. It does **not** guarantee that any mess
 
 ## 🛠️ Built with IBM Bob
 
-This project was developed using [IBM Bob](https://www.ibm.com/bob) as the primary AI development assistant for the IBM AI Builders Wildcard Challenge.
+This project was developed using [IBM Bob](https://www.ibm.com/bob) as the primary AI development assistant for the IBM AI Builders Challenge.
