@@ -5,6 +5,9 @@
 An AI-powered scam and phishing analysis platform. Paste a suspicious message, upload a screenshot, or submit a URL — TrustLens explains *why* it looks suspicious before you act on it.
 
 ---
+### 🎥 Video Demo
+
+[▶ Watch the demo](https://youtu.be/Q42ZLCTpc2k)
 
 ## ⚡ Quick Start
 
