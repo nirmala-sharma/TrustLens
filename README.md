@@ -7,7 +7,7 @@ An AI-powered scam and phishing analysis platform. Paste a suspicious message, u
 ---
 ### 🎥 Video Demo
 
-[▶ Watch the demo](https://youtu.be/Q42ZLCTpc2k)
+[▶ Watch the demo](https://www.youtube.com/watch?v=Om7HeXChc7Y)
 
 ## ⚡ Quick Start
 
