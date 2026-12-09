@@ -10,11 +10,11 @@ from pydantic import field_validator
 
 class Settings(BaseSettings):
     # --- LLM ---
-    llm_provider: str = "groq"          # groq | watsonx | openai
+    llm_provider: str = "groq"          # groq | openai
     llm_api_key: str = ""               # required at runtime (not at test time)
-    llm_model: str = "llama3-8b-8192"
+    llm_model: str = "qwen/qwen3.8-27b"
 
-    # IBM watsonx only
+    # Not used yet (IBM watsonx support is planned)
     watsonx_project_id: str = ""
 
     # --- Threat intelligence ---

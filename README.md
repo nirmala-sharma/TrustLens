@@ -47,15 +47,9 @@ Open **`backend/.env`** in any text editor and add your keys:
 # Option A: Groq (recommended — free tier, fast)
 LLM_PROVIDER=groq
 LLM_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxx
-LLM_MODEL=llama3-8b-8192
+LLM_MODEL=qwen/qwen3.8-27b
 
-# Option B: IBM watsonx.ai
-# LLM_PROVIDER=watsonx
-# LLM_API_KEY=your_ibm_cloud_api_key
-# WATSONX_PROJECT_ID=your_project_id
-# LLM_MODEL=ibm/granite-3-8b-instruct
-
-# Option C: OpenAI
+# Option B: OpenAI
 # LLM_PROVIDER=openai
 # LLM_API_KEY=sk-xxxxxxxxxxxxxxxxxxxx
 # LLM_MODEL=gpt-4o-mini
@@ -72,8 +66,6 @@ VIRUSTOTAL_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxx
 | Key | Service | Sign-up link | Free? |
 |---|---|---|---|
 | `LLM_API_KEY` | **Groq** (recommended) | https://console.groq.com/keys | ✅ Free tier |
-| `LLM_API_KEY` | **IBM watsonx.ai** | https://cloud.ibm.com/iam/apikeys | ✅ Lite plan |
-| `WATSONX_PROJECT_ID` | IBM watsonx.ai | https://dataplatform.cloud.ibm.com → your project → Manage | ✅ |
 | `LLM_API_KEY` | OpenAI | https://platform.openai.com/api-keys | ❌ Paid |
 | `GOOGLE_SAFE_BROWSING_API_KEY` | Google Safe Browsing | https://developers.google.com/safe-browsing/v4/get-started | ✅ Free |
 | `VIRUSTOTAL_API_KEY` | VirusTotal | https://www.virustotal.com/gui/my-apikey | ✅ Free |
